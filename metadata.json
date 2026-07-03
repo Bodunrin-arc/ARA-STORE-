@@ -1,0 +1,6 @@
+{
+  "name": "Ara Tote Store",
+  "description": "Affordable premium handbags, Korean tote bags, school bags, travel bags, and kids bags based in Ogbomosho & Iseyin, Oyo State, Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
