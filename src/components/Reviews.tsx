@@ -92,7 +92,7 @@ export default function Reviews() {
           </h2>
           
           <p className="text-brand-sand/90 font-sans text-base md:text-lg max-w-2xl leading-relaxed mb-8">
-            Pick your favourite bag, choose your desired colors, and send us a direct message on WhatsApp. We offer speedy bank transfers or cash on delivery in Ogbomosho & Iseyin!
+            Pick your favourite bag, specify your desired quantity, and send us a direct message on WhatsApp. We offer speedy bank transfers or cash on delivery in Ogbomosho & Iseyin!
           </p>
 
           <button

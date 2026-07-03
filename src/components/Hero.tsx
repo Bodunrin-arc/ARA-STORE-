@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowRight, MessageCircle, ShoppingBag, Truck, CheckCircle2 } from "lucide-react";
 import { motion } from "motion/react";
 import { WHATSAPP_LINK_BASE } from "../data";
+import bag1Img from "../assets/images/google_bag_1.jpg";
 
 interface HeroProps {
   onShopClick: () => void;
@@ -15,6 +16,12 @@ export default function Hero({ onShopClick }: HeroProps) {
 
   return (
     <section className="relative overflow-hidden bg-brand-sand pt-6 pb-12 md:py-20 lg:py-24 px-4 md:px-8 border-b border-brand-amber/10">
+      {/* Background Image Overlay */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-[0.06] pointer-events-none" 
+        style={{ backgroundImage: `url(${bag1Img})` }} 
+      />
+
       {/* Decorative Warm Accent Circles */}
       <div className="absolute top-1/4 -left-16 w-64 h-64 bg-brand-amber/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 -right-16 w-80 h-80 bg-brand-rust/5 rounded-full blur-3xl pointer-events-none" />
@@ -57,8 +64,7 @@ export default function Hero({ onShopClick }: HeroProps) {
             id="hero-subtext"
             className="text-lg md:text-xl text-brand-dark/80 font-sans leading-relaxed mb-8 max-w-xl"
           >
-            Discover beautiful, durable, and highly affordable handbags, Korean tote bags, school backpacks, travel bags, and kids bags. Handpicked designs starting from just{" "}
-            <span className="font-extrabold text-brand-rust text-xl md:text-2xl">₦5,000</span>.
+            Discover beautiful, durable, and highly affordable handbags, Korean tote bags, school backpacks, travel bags, and kids bags. Handpicked designs curated to match your everyday fashion.
           </motion.p>
 
           {/* Core Trust Pillars */}
@@ -78,7 +84,7 @@ export default function Hero({ onShopClick }: HeroProps) {
             </div>
             <div className="flex items-center gap-2 text-brand-dark/90">
               <CheckCircle2 className="w-5 h-5 text-brand-rust shrink-0" />
-              <span>₦5,000 to ₦10,000+</span>
+              <span>Highly Affordable Prices</span>
             </div>
             <div className="flex items-center gap-2 text-brand-dark/90">
               <CheckCircle2 className="w-5 h-5 text-brand-rust shrink-0" />
@@ -131,29 +137,37 @@ export default function Hero({ onShopClick }: HeroProps) {
               <span className="bg-brand-rust text-white text-xs font-bold px-3 py-1 rounded-[4px] uppercase tracking-wider shadow">
                 HOT SELLER 🔥
               </span>
-              <span className="bg-brand-amber text-white text-sm font-extrabold px-3 py-1 rounded-[4px] shadow">
-                ₦5,500
+              <span className="bg-brand-amber text-white text-xs font-bold px-3 py-1 rounded-[4px] shadow uppercase tracking-wider">
+                TRENDING ✨
               </span>
             </div>
 
             {/* Bag Image Product Mockup */}
             <div className="my-auto relative flex justify-center py-4 z-10">
               <img
-                src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=400"
+                src={bag1Img}
                 alt="Featured Bag"
                 referrerPolicy="no-referrer"
                 className="h-52 object-contain filter drop-shadow-[0_20px_30px_rgba(0,0,0,0.4)] hover:scale-105 transition-transform duration-500 rounded-lg"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  const fallbackUrl = "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=600";
+                  if (target.src !== fallbackUrl) {
+                    target.src = fallbackUrl;
+                  }
+                }}
               />
             </div>
+
 
             {/* Bag Footer details */}
             <div className="bg-brand-sand/10 backdrop-blur-md rounded-lg p-4 border border-brand-sand/10 z-10 flex items-center justify-between">
               <div>
                 <h3 className="text-brand-sand text-base font-bold font-syne leading-tight">
-                  Classic Korean Canvas
+                  Bunny-Ear Gray Canvas
                 </h3>
                 <p className="text-brand-amber text-xs font-semibold mt-0.5">
-                  Category: Korean Totes
+                  Category: Totes
                 </p>
               </div>
               <button 

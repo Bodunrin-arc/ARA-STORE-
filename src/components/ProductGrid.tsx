@@ -149,6 +149,12 @@ export default function ProductGrid({ onProductClick }: ProductGridProps) {
                       alt={product.name}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover rounded-md group-hover:scale-105 transition-transform duration-500 ease-out"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (product.fallbackUrl && target.src !== product.fallbackUrl) {
+                          target.src = product.fallbackUrl;
+                        }
+                      }}
                     />
                     
                     {/* Dark overlay showing "Quick View" icon on hover (desktop only) */}
@@ -174,8 +180,8 @@ export default function ProductGrid({ onProductClick }: ProductGridProps) {
                     </div>
 
                     <div className="mt-2 pt-2 border-t border-brand-sand/30">
-                      {/* Price in Bold Amber */}
-                      <div className="text-sm md:text-lg font-syne font-black text-brand-amber mb-3">
+                      {/* Price in Bold Rust */}
+                      <div className="text-base md:text-xl font-sans font-extrabold text-brand-rust mb-3">
                         ₦{product.price.toLocaleString()}
                       </div>
 

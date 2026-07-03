@@ -12,22 +12,15 @@ interface ProductDetailModalProps {
 
 export default function ProductDetailModal({ product, onClose, onRelatedProductClick }: ProductDetailModalProps) {
   const [activeImage, setActiveImage] = useState(product.imageUrl);
-  const [selectedColor, setSelectedColor] = useState(product.colors[0]?.name || "");
   const [quantity, setQuantity] = useState(1);
   const topRef = useRef<HTMLDivElement>(null);
 
   // Sync state if product changes (e.g. user clicks related product)
   useEffect(() => {
     setActiveImage(product.imageUrl);
-    setSelectedColor(product.colors[0]?.name || "");
     setQuantity(1);
     topRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [product]);
-
-  // Handle color click
-  const handleColorSelect = (colorName: string) => {
-    setSelectedColor(colorName);
-  };
 
   // Adjust quantity
   const handleQuantityChange = (type: "inc" | "dec") => {
@@ -43,13 +36,11 @@ export default function ProductDetailModal({ product, onClose, onRelatedProductC
 
   // Generate customized pre-filled WhatsApp message
   const handleWhatsAppOrder = () => {
-    const colorString = selectedColor ? ` in "${selectedColor}" color` : "";
     const text = encodeURIComponent(
       `Hello Ara Tote Store! 👜 I would like to order:\n\n` +
       `- Product: ${product.name}\n` +
       `- Quantity: ${quantity}\n` +
       `- Price: ₦${product.price.toLocaleString()} each\n` +
-      `${colorString ? `- Chosen Color: ${selectedColor}\n` : ""}` +
       `- Total: ₦${totalPrice.toLocaleString()}\n\n` +
       `Is this item available for delivery to Ogbomosho / Iseyin? Thank you!`
     );
@@ -125,6 +116,12 @@ export default function ProductDetailModal({ product, onClose, onRelatedProductC
                   alt={product.name}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (product.fallbackUrl && target.src !== product.fallbackUrl) {
+                      target.src = product.fallbackUrl;
+                    }
+                  }}
                 />
               </div>
 
@@ -137,7 +134,18 @@ export default function ProductDetailModal({ product, onClose, onRelatedProductC
                     activeImage === product.imageUrl ? "border-brand-amber shadow-md" : "border-transparent"
                   }`}
                 >
-                  <img src={product.imageUrl} referrerPolicy="no-referrer" alt="Main" className="w-full h-full object-cover" />
+                  <img
+                    src={product.imageUrl}
+                    referrerPolicy="no-referrer"
+                    alt="Main"
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (product.fallbackUrl && target.src !== product.fallbackUrl) {
+                        target.src = product.fallbackUrl;
+                      }
+                    }}
+                  />
                 </button>
 
                 {/* Map dynamic thumbnails */}
@@ -149,7 +157,18 @@ export default function ProductDetailModal({ product, onClose, onRelatedProductC
                       activeImage === thumb ? "border-brand-amber shadow-md" : "border-transparent"
                     }`}
                   >
-                    <img src={thumb} referrerPolicy="no-referrer" alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover" />
+                    <img
+                      src={thumb}
+                      referrerPolicy="no-referrer"
+                      alt={`Thumb ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (product.fallbackUrl && target.src !== product.fallbackUrl) {
+                          target.src = product.fallbackUrl;
+                        }
+                      }}
+                    />
                   </button>
                 ))}
 
@@ -173,8 +192,8 @@ export default function ProductDetailModal({ product, onClose, onRelatedProductC
                   {product.name}
                 </h2>
                 
-                {/* Price in Bold Large Amber */}
-                <div className="text-2xl sm:text-3xl font-syne font-black text-brand-amber mt-2">
+                {/* Price in Bold Large Rust */}
+                <div className="text-2xl sm:text-3xl font-sans font-extrabold text-brand-rust mt-2">
                   ₦{product.price.toLocaleString()}
                 </div>
               </div>
@@ -189,32 +208,7 @@ export default function ProductDetailModal({ product, onClose, onRelatedProductC
                 </p>
               </div>
 
-              {/* Color Circles Selector */}
-              <div>
-                <span className="text-xs font-sans font-black text-brand-dark/70 uppercase tracking-widest block mb-2.5">
-                  Choose Color: <span className="text-brand-rust lowercase italic font-bold">({selectedColor})</span>
-                </span>
-                <div className="flex items-center gap-3" id="detail-color-selector">
-                  {product.colors.map((color) => (
-                    <button
-                      key={color.name}
-                      onClick={() => handleColorSelect(color.name)}
-                      className={`relative w-8 h-8 rounded-full border border-brand-dark/20 flex items-center justify-center transition-all cursor-pointer ${
-                        selectedColor === color.name ? "scale-110 shadow-md ring-2 ring-brand-amber ring-offset-2 ring-offset-brand-sand" : "hover:scale-105"
-                      }`}
-                      style={{ backgroundColor: color.hex }}
-                      title={color.name}
-                    >
-                      {selectedColor === color.name && (
-                        <Check 
-                          className="w-4 h-4 font-black" 
-                          style={{ color: color.hex === "#1A1A1A" || color.hex === "#111" || color.hex === "#2C1810" ? "#fff" : "#000" }} 
-                        />
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
+
 
               {/* Quantity Selector */}
               <div>
@@ -315,6 +309,12 @@ export default function ProductDetailModal({ product, onClose, onRelatedProductC
                       alt={relProduct.name}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (relProduct.fallbackUrl && target.src !== relProduct.fallbackUrl) {
+                          target.src = relProduct.fallbackUrl;
+                        }
+                      }}
                     />
                   </div>
                   

@@ -13,7 +13,7 @@ export default function Footer({ setActiveTab }: FooterProps) {
   };
 
   const handleTikTokClick = () => {
-    window.open("https://tiktok.com/@aratotestore", "_blank", "noopener,noreferrer");
+    window.open("https://tiktok.com/@ara_tote", "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -37,7 +37,7 @@ export default function Footer({ setActiveTab }: FooterProps) {
           </div>
           
           <p className="text-sm text-brand-sand/70 max-w-sm leading-relaxed">
-            Bags for every journey, every budget. Selling gorgeous handbags, Korean tote bags, school bags, travel bags, and kids bags for <span className="text-brand-amber font-bold">₦5,000 – ₦10,000</span> and above.
+            Bags for every journey, every budget. Selling gorgeous handbags, Korean tote bags, school bags, travel bags, and kids bags at <span className="text-brand-amber font-bold">highly affordable prices</span>.
           </p>
 
           <div className="flex items-center gap-3 text-xs text-brand-sand/50 font-semibold">
@@ -124,7 +124,7 @@ export default function Footer({ setActiveTab }: FooterProps) {
                   onClick={handleTikTokClick}
                   className="text-brand-sand hover:text-brand-amber font-bold cursor-pointer transition-colors"
                 >
-                  @aratotestore
+                  @ara_tote
                 </button>
               </div>
             </li>

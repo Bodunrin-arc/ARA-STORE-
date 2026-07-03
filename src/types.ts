@@ -5,6 +5,7 @@ export interface Product {
   category: string;
   description: string;
   imageUrl: string;
+  fallbackUrl?: string;
   thumbnails: string[];
   colors: { name: string; hex: string }[];
   isHot?: boolean;
@@ -32,3 +33,5 @@ export interface OrderStep {
   description: string;
   iconName: string;
 }
+
+

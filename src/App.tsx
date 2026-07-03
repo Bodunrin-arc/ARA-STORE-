@@ -26,34 +26,50 @@ export default function App() {
   }, [activeTab]);
 
   return (
-    <div className="min-h-screen bg-brand-sand flex flex-col justify-between selection:bg-brand-amber/30 selection:text-brand-dark">
-      
-      {/* 1. Header / Sticky Navbar */}
-      <Navbar 
-        activeTab={activeTab} 
-        setActiveTab={setActiveTab} 
-        onOpenQuickConsult={() => {
-          const text = encodeURIComponent("Hello! I want to ask some general questions about your beautiful bags.");
-          window.open(`${WHATSAPP_LINK_BASE}?text=${text}`, "_blank", "noopener,noreferrer");
-        }}
-      />
+    <div className="relative min-h-screen bg-brand-sand flex flex-col justify-between selection:bg-brand-amber/30 selection:text-brand-dark overflow-x-hidden">
+      {/* 🌟 Dynamic Layered Tonal Background with Custom Fashion Image & Gradient 🌟 */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        {/* Underlying Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-[0.04] saturate-[0.25] contrast-[1.1] scale-105" 
+          style={{ backgroundImage: `url(${PRODUCTS[0].imageUrl})` }} 
+        />
+        {/* Subtle Fashion Grid Overlay */}
+        <div className="absolute inset-0 opacity-[0.02] bg-[linear-gradient(to_right,#2C1810_1px,transparent_1px),linear-gradient(to_bottom,#2C1810_1px,transparent_1px)] bg-[size:32px_32px]" />
+        {/* Multitoned Linear and Radial Gradient Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-[#F5EFE0] via-[#FAF5E6] to-[#EFE7D8] opacity-90" />
+        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-brand-amber/5 rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] bg-brand-rust/5 rounded-full blur-3xl" />
+      </div>
 
-      {/* 2. Main Tabbed Content Area with framer-motion transitions */}
-      <main className="flex-grow">
-        <AnimatePresence mode="wait">
-          {activeTab === "home" && (
-            <motion.div
-              key="home-page"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3 }}
-            >
-              {/* Homepage Hero */}
-              <Hero onShopClick={() => setActiveTab("shop")} />
+      {/* Content wrapper with higher z-index to sit perfectly above the background */}
+      <div className="relative z-10 flex flex-col justify-between min-h-screen w-full">
+        {/* 1. Header / Sticky Navbar */}
+        <Navbar 
+          activeTab={activeTab} 
+          setActiveTab={setActiveTab} 
+          onOpenQuickConsult={() => {
+            const text = encodeURIComponent("Hello! I want to ask some general questions about your beautiful bags.");
+            window.open(`${WHATSAPP_LINK_BASE}?text=${text}`, "_blank", "noopener,noreferrer");
+          }}
+        />
 
-              {/* Featured Category Quick-Leads (Bento Teaser) */}
-              <section className="py-12 px-4 md:px-8 max-w-7xl mx-auto bg-brand-sand">
+        {/* 2. Main Tabbed Content Area with framer-motion transitions */}
+        <main className="flex-grow">
+          <AnimatePresence mode="wait">
+            {activeTab === "home" && (
+              <motion.div
+                key="home-page"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+              >
+                {/* Homepage Hero */}
+                <Hero onShopClick={() => setActiveTab("shop")} />
+
+                {/* Featured Category Quick-Leads (Bento Teaser) */}
+                <section className="py-12 px-4 md:px-8 max-w-7xl mx-auto">
                 <div className="text-center mb-10">
                   <span className="text-xs font-sans font-black text-brand-rust uppercase tracking-widest block mb-2">
                     Handpicked Best Sellers
@@ -98,7 +114,7 @@ export default function App() {
                         Chic Handbags
                       </h3>
                       <p className="text-xs text-brand-dark/65 font-sans mt-2 max-w-[80%] leading-relaxed">
-                        Top-handle structured statement leather items starting at ₦7,500.
+                        Top-handle structured statement leather items starting at ₦6,000.
                       </p>
                     </div>
                     <button
@@ -193,6 +209,7 @@ export default function App() {
 
       {/* 5. Website Brand Footer */}
       <Footer setActiveTab={setActiveTab} />
+      </div>
     </div>
   );
 }

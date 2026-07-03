@@ -1,41 +1,45 @@
 import { Product, Review, DeliveryRegion, OrderStep } from "./types";
 
+// Import locally downloaded high-fidelity product images from Google Photos
+import bag1Img from "./assets/images/google_bag_1.jpg";
+import bag2Img from "./assets/images/google_bag_2.jpg";
+import bag3Img from "./assets/images/google_bag_3.jpg";
+import bag4Img from "./assets/images/google_bag_4.jpg";
+import bag5Img from "./assets/images/google_bag_5.jpg";
+import bag6Img from "./assets/images/google_bag_6.jpg";
+import bag7Img from "./assets/images/google_bag_7.jpg";
+import bag8Img from "./assets/images/google_bag_8.jpg";
+import bag9Img from "./assets/images/google_bag_9.jpg";
+import bag10Img from "./assets/images/google_bag_10.jpg";
+import bag11Img from "./assets/images/google_bag_11.jpg";
+
 export const PRODUCTS: Product[] = [
   {
     id: "bag-1",
-    name: "Classic Korean Canvas Tote",
-    price: 5500,
+    name: "Bunny-Ear Gray Canvas Shoulder Bag",
+    price: 5000,
     category: "Totes",
-    description: "Our signature minimalist everyday Korean-style canvas tote bag. Crafted with premium, heavy-weight cotton canvas, double-reinforced stitching, and spacious interior pockets. Ideal for books, tablets, laptops, or grocery runs.",
-    imageUrl: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=600",
-    thumbnails: [
-      "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=600",
-      "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&q=80&w=600",
-      "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&q=80&w=600"
-    ],
+    description: "A cute, solid-colored grayish-blue canvas shoulder bag featuring a playful bunny-ear style with a buckled front pocket. Extremely stylish and spacious, perfect for daily outings, school, books, and tablets.",
+    imageUrl: bag1Img,
+    fallbackUrl: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=600",
+    thumbnails: [bag1Img],
     colors: [
-      { name: "Cream White", hex: "#FAF5E6" },
-      { name: "Olive Green", hex: "#556B2F" },
-      { name: "Midnight Black", hex: "#1A1A1A" }
+      { name: "Gray Blue", hex: "#708090" }
     ],
     isHot: true,
     isLowStock: false
   },
   {
     id: "bag-2",
-    name: "Luxury Top-Handle Handbag",
-    price: 9800,
+    name: "F-Monogram Dome Handbag",
+    price: 10000,
     category: "Handbags",
-    description: "An elegant structured handbag designed with premium textured synthetic leather. Features a spacious main chamber with a secure zipper, a firm top-handle, and an adjustable, detachable shoulder crossbody strap. Elevates any outfit.",
-    imageUrl: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80&w=600",
-    thumbnails: [
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80&w=600",
-      "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=600"
-    ],
+    description: "An elegant structured dome handbag featuring a classic brown and beige F-monogram fabric pattern, complemented by premium tan faux-leather handles and an adjustable, detachable shoulder strap.",
+    imageUrl: bag2Img,
+    fallbackUrl: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80&w=600",
+    thumbnails: [bag2Img],
     colors: [
-      { name: "Scarlet Red", hex: "#C0392B" },
-      { name: "Classic Tan", hex: "#D2B48C" },
-      { name: "Roast Mocha", hex: "#2C1810" }
+      { name: "Monogram Beige", hex: "#D2B48C" }
     ],
     isHot: false,
     isLowStock: true,
@@ -43,55 +47,45 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "bag-3",
-    name: "Smart Waterproof School Backpack",
-    price: 8500,
-    category: "School Bags",
-    description: "Highly durable smart student backpack made with water-resistant polyester. Features heavy-duty metal zippers, custom padded laptop sleeve (up to 15.6 inches), side bottle holders, and ergonomic, breathable S-curve shoulder straps.",
-    imageUrl: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=600",
-    thumbnails: [
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=600"
-    ],
+    name: "Luxury Monogram Dome Satchel",
+    price: 10000,
+    category: "Handbags",
+    description: "A premium structured brown faux leather dome handbag designed with a repeating luxury monogram pattern. Features dual comfortable top handles, secure gold-tone zippers, and a matching shoulder strap.",
+    imageUrl: bag3Img,
+    fallbackUrl: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80&w=600",
+    thumbnails: [bag3Img],
     colors: [
-      { name: "Space Grey", hex: "#7F8C8D" },
-      { name: "Navy Blue", hex: "#1F3A52" },
-      { name: "Crimson Red", hex: "#9E2A2B" }
+      { name: "Luxury Brown", hex: "#5C4033" }
     ],
     isHot: true,
     isLowStock: false
   },
   {
     id: "bag-4",
-    name: "Classic Weekend Travel Duffel",
-    price: 11500,
-    category: "Travel",
-    description: "An incredibly spacious travel and gym duffel. Features a wet/dry separation pocket, dedicated side shoe compartment, and high-density durable material. Complies perfectly with carry-on guidelines.",
-    imageUrl: "https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&q=80&w=600",
-    thumbnails: [
-      "https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&q=80&w=600"
-    ],
+    name: "Cream Ribbed Clasp Shoulder Bag",
+    price: 7000,
+    category: "Handbags",
+    description: "An elegant cream faux leather shoulder bag featuring a textured vertical ribbed and mesh pattern, crowned with a secure and premium gold buckle clasp.",
+    imageUrl: bag4Img,
+    fallbackUrl: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=600",
+    thumbnails: [bag4Img],
     colors: [
-      { name: "Sleek Black", hex: "#111" },
-      { name: "Pastel Pink", hex: "#FFD1DC" },
-      { name: "Warm Amber", hex: "#E67E22" }
+      { name: "Ivory Cream", hex: "#FFFDD0" }
     ],
     isHot: false,
     isLowStock: false
   },
   {
     id: "bag-5",
-    name: "Aesthetic Pleated Shoulder Bag",
-    price: 7200,
-    category: "Handbags",
-    description: "Chic pleated cloud-style underarm bag. Perfect for lunch dates, evening gatherings, or adding a stylish accent to your casual wears. Fits smartphone, cards, gloss, and keys.",
-    imageUrl: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&fit=crop&q=80&w=600",
-    thumbnails: [
-      "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&fit=crop&q=80&w=600",
-      "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=600"
-    ],
+    name: "Multi-Pocket Yellow Utility Bag",
+    price: 5000,
+    category: "Shoulder Bags",
+    description: "A casual, solid light-yellow nylon shoulder bag designed with multiple functional front pockets. Highly practical for everyday utility, school, and carrying all your active essentials.",
+    imageUrl: bag5Img,
+    fallbackUrl: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&fit=crop&q=80&w=600",
+    thumbnails: [bag5Img],
     colors: [
-      { name: "Soft Ivory", hex: "#FDFSF4" },
-      { name: "Sweet Matcha", hex: "#A3C1AD" },
-      { name: "Sunny Amber", hex: "#E67E22" }
+      { name: "Pastel Yellow", hex: "#FDFD96" }
     ],
     isHot: false,
     isLowStock: true,
@@ -99,69 +93,90 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "bag-6",
-    name: "Aesthetic Korean Tote Bag",
-    price: 6000,
-    category: "Totes",
-    description: "Beautiful cotton canvas tote bag with a custom aesthetic screen print. Made from light, natural raw fibers that breathe well and feel incredible. A huge favorite for LAUTECH students in Ogbomosho.",
-    imageUrl: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&q=80&w=600",
-    thumbnails: [
-      "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&q=80&w=600"
-    ],
+    name: "Rabbit-Themed Lavender Nylon Bag",
+    price: 5000,
+    category: "Shoulder Bags",
+    description: "A cute, solid lavender nylon shoulder bag featuring a playful rabbit-themed style, complete with decorative rabbit ears and front buckle details.",
+    imageUrl: bag6Img,
+    fallbackUrl: "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&q=80&w=600",
+    thumbnails: [bag6Img],
     colors: [
-      { name: "Raw Ecru", hex: "#F5F2EB" },
-      { name: "Sage Green", hex: "#8FBC8F" }
-    ],
-    isHot: true,
-    isLowStock: false
-  },
-  {
-    id: "bag-7",
-    name: "Kids Dinosaur Adventure Pack",
-    price: 5200,
-    category: "Kids",
-    description: "An adorable, water-repellent kids backpack featuring a playful 3D soft dinosaur scale detail. Light, soft to the touch, and designed with a chest harness to keep strap slip-offs from happening.",
-    imageUrl: "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&q=80&w=600",
-    thumbnails: [
-      "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&q=80&w=600"
-    ],
-    colors: [
-      { name: "Dino Green", hex: "#2E8B57" },
-      { name: "Bright Amber", hex: "#E67E22" }
+      { name: "Lavender", hex: "#E6E6FA" }
     ],
     isHot: false,
     isLowStock: false
   },
   {
-    id: "bag-8",
-    name: "Urban Explorer Travel Duffel",
-    price: 12000,
-    category: "Travel",
-    description: "Our largest multi-compartment duffel. Built with ballistic nylon to withstand local transit, motorbike travels, and heavy loads. Fitted with thick padded handles and strong reinforced links.",
-    imageUrl: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=600",
-    thumbnails: [
-      "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=600",
-      "https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&q=80&w=600"
-    ],
+    id: "bag-7",
+    name: "Rabbit-Girl Pink Character Tote",
+    price: 5000,
+    category: "Totes",
+    description: "A cute, casual pink nylon and clear plastic kid's character tote bag featuring a beautiful cartoon rabbit-girl graphic paired with inspirational motivational text.",
+    imageUrl: bag7Img,
+    fallbackUrl: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&q=80&w=600",
+    thumbnails: [bag7Img],
     colors: [
-      { name: "Coffee Brown", hex: "#5C4033" },
-      { name: "Coal Black", hex: "#1C1C1C" }
+      { name: "Pastel Pink", hex: "#FFB6C1" }
+    ],
+    isHot: true,
+    isLowStock: false
+  },
+  {
+    id: "bag-8",
+    name: "Pastel Color-Blocked Pins Shoulder Bag",
+    price: 5000,
+    category: "Shoulder Bags",
+    description: "A casual canvas shoulder bag featuring a stylish color-blocked design in pastel pink, cream, and grey. Accented with trendy buckle straps and cute decorative pins for a personalized aesthetic.",
+    imageUrl: bag8Img,
+    fallbackUrl: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=600",
+    thumbnails: [bag8Img],
+    colors: [
+      { name: "Pastel Block", hex: "#FFD1DC" }
     ],
     isHot: true,
     isLowStock: false
   },
   {
     id: "bag-9",
-    name: "Cute Teddy Bear Kids Purse",
-    price: 4800,
-    category: "Kids",
-    description: "Cute fuzzy crossbody teddy shoulder pouch for toddlers and young kids. Ideal for carrying small pocket toys, sweets, or coins.",
-    imageUrl: "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&q=80&w=600",
-    thumbnails: [
-      "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&q=80&w=600"
-    ],
+    name: "Sporty Light Blue & Cream Bag",
+    price: 5000,
+    category: "Shoulder Bags",
+    description: "A casual, color-blocked nylon shoulder bag showcasing a fresh light blue and cream design. Accented by eye-catching metallic silver straps and sporty front buckle straps.",
+    imageUrl: bag9Img,
+    fallbackUrl: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80&w=600",
+    thumbnails: [bag9Img],
     colors: [
-      { name: "Honey Brown", hex: "#D2691E" },
-      { name: "Creamy Peach", hex: "#FFDAB9" }
+      { name: "Sky Blue", hex: "#87CEEB" }
+    ],
+    isHot: false,
+    isLowStock: false
+  },
+  {
+    id: "bag-10",
+    name: "Black & Cream Multi-Pocket Utility Bag",
+    price: 5000,
+    category: "Shoulder Bags",
+    description: "A casual canvas shoulder bag featuring a color-blocked black and cream design with modern multi-pocket utility styling. Offers supreme utility and comfort for hands-free carrying.",
+    imageUrl: bag10Img,
+    fallbackUrl: "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?auto=format&fit=crop&q=80&w=600",
+    thumbnails: [bag10Img],
+    colors: [
+      { name: "Black Cream", hex: "#2B2B2B" }
+    ],
+    isHot: false,
+    isLowStock: false
+  },
+  {
+    id: "bag-11",
+    name: "Grey & Yellow Buckle Canvas Tote",
+    price: 5000,
+    category: "Totes",
+    description: "A sporty and casual grey and yellow canvas tote bag featuring a solid pattern, accented by decorative front buckles and beautiful printed typography text.",
+    imageUrl: bag11Img,
+    fallbackUrl: "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&q=80&w=600",
+    thumbnails: [bag11Img],
+    colors: [
+      { name: "Grey Yellow", hex: "#D3D3D3" }
     ],
     isHot: false,
     isLowStock: true,
@@ -180,7 +195,7 @@ export const REVIEWS: Review[] = [
   {
     id: "rev-2",
     rating: 5,
-    quote: "Very reliable seller! My sister in Iseyin got her school bag within 24 hours. The price of ₦8,500 is extremely pocket friendly for this quality.",
+    quote: "Very reliable seller! My sister in Iseyin got her school bag within 24 hours. The price of ₦5,000 is extremely pocket friendly for this quality.",
     customerName: "Korede",
     location: "Iseyin"
   },

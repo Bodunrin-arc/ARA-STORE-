@@ -24,7 +24,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuickConsult }: 
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-md shadow-md border-b border-brand-amber/10 text-brand-sand py-3 px-4 md:px-8">
+    <nav className="sticky top-0 z-50 bg-brand-sand/90 backdrop-blur-md shadow-sm border-b border-brand-amber/15 text-brand-dark py-3 px-4 md:px-8">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo Left */}
         <div 
@@ -36,10 +36,10 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuickConsult }: 
             <ShoppingBag className="w-6 h-6" />
           </div>
           <div className="flex flex-col">
-            <span className="font-syne font-extrabold text-lg md:text-xl tracking-wider text-brand-sand leading-none">
+            <span className="font-syne font-extrabold text-lg md:text-xl tracking-wider text-brand-dark leading-none">
               ARA TOTE
             </span>
-            <span className="font-sans text-[10px] text-brand-amber uppercase tracking-widest font-bold">
+            <span className="font-sans text-[10px] text-brand-rust uppercase tracking-widest font-black">
               STORE
             </span>
           </div>
@@ -54,15 +54,15 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuickConsult }: 
               onClick={() => setActiveTab(item.id)}
               className={`relative py-1 text-sm tracking-wide transition-all duration-200 cursor-pointer ${
                 activeTab === item.id 
-                  ? "text-brand-amber font-bold" 
-                  : "text-brand-sand/80 hover:text-brand-sand"
+                  ? "text-brand-rust font-extrabold" 
+                  : "text-brand-dark/75 hover:text-brand-dark"
               }`}
             >
               {item.label}
               {activeTab === item.id && (
                 <motion.div 
                   layoutId="activeIndicator"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-amber"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-rust"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}
@@ -95,7 +95,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuickConsult }: 
           <button
             onClick={() => setIsOpen(!isOpen)}
             id="mobile-menu-toggle"
-            className="text-brand-sand p-2 rounded-lg hover:bg-brand-sand/10 active:scale-95 transition-all cursor-pointer"
+            className="text-brand-dark p-2 rounded-lg hover:bg-brand-dark/5 active:scale-95 transition-all cursor-pointer"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -110,7 +110,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuickConsult }: 
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden bg-brand-dark border-t border-brand-amber/10"
+            className="md:hidden overflow-hidden bg-brand-sand border-t border-brand-amber/15 shadow-xl"
             id="mobile-nav-drawer"
           >
             <div className="py-4 px-2 flex flex-col gap-3 font-sans font-medium">
@@ -124,15 +124,15 @@ export default function Navbar({ activeTab, setActiveTab, onOpenQuickConsult }: 
                   }}
                   className={`w-full text-left py-3 px-4 rounded-xl text-base transition-colors ${
                     activeTab === item.id 
-                      ? "bg-brand-amber/15 text-brand-amber font-bold border-l-4 border-brand-amber" 
-                      : "text-brand-sand/80 hover:bg-brand-sand/5 hover:text-brand-sand"
+                      ? "bg-brand-amber/10 text-brand-rust font-extrabold border-l-4 border-brand-rust" 
+                      : "text-brand-dark/75 hover:bg-brand-dark/5 hover:text-brand-dark"
                   }`}
                 >
                   {item.label}
                 </button>
               ))}
               
-              <div className="pt-2 border-t border-brand-sand/10 px-4">
+              <div className="pt-2 border-t border-brand-dark/10 px-4">
                 <button
                   onClick={() => {
                     handleWhatsAppClick();
